@@ -18,7 +18,6 @@ interface Heading {
 interface RelatedPost {
   href: string;
   title: string;
-  description: string;
   pubDate: Date;
   category: Category;
   heroImage?: string;
@@ -232,7 +231,6 @@ const breadcrumbJsonLd = {
                 <ArticleCard
                   href={post.href}
                   title={post.title}
-                  description={post.description}
                   pubDate={post.pubDate}
                   category={post.category}
                   heroImage={post.heroImage}

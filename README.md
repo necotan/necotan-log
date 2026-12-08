@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  A personal blog documenting everyday life: photography & cameras, my car, desk setup, and side projects.
+  A personal blog documenting everyday life: photography & cameras, my car, and monthly logs.
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ The frontmatter is as follows.
 ```yaml
 ---
 title: "Article title"
-description: "Summary used in article lists and OGP"
+description: "Summary used in meta description, OGP, and RSS"
 pubDate: 2026-08-01
 category: essay # (photo, life, essay)
 tags: ["tag1", "tag2"] # Used to generate /tag/[tag]/ pages

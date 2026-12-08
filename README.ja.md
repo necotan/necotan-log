@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  写真・カメラ、愛車、デスク環境、個人開発など、日々のことを記録する個人ブログです。
+  写真・カメラ、愛車、月報など、日々のことを記録する個人ブログです。
 </p>
 
 <p align="center">
@@ -71,7 +71,7 @@ URLはファイルパス(年フォルダ以下)がそのままスラッグにな
 ```yaml
 ---
 title: "記事タイトル"
-description: "一覧・OGPで使う概要文"
+description: "meta description・OGP・RSSで使う概要文"
 pubDate: 2026-08-01
 category: essay # (photo、life、essay)
 tags: ["タグ1", "タグ2"] # /tag/[tag]/ ページ生成に使用する

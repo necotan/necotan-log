@@ -6,7 +6,7 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    // 一覧とOGPに出す要約は英語で統一する
+    // meta description、OGP、RSSに出す要約は英語で統一する
     description: z.string().regex(/^[ -~]+$/, 'description は英語 (ASCII) で書く'),
     pubDate: z.date(),
     category: z.enum(['photo', 'life', 'essay']),

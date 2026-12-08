@@ -48,7 +48,6 @@ const fileName = post.filePath?.split(/[\\/]/).pop() ?? post.id;
   relatedPosts={relatedPosts.map((p) => ({
     href: `/blog/${p.id}/`,
     title: p.data.title,
-    description: p.data.description,
     pubDate: p.data.pubDate,
     category: p.data.category,
     heroImage: p.data.heroImage,
