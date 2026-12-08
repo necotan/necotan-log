@@ -16,7 +16,7 @@
 
 ## Project
 
-**necotan log.**: a personal blog about photography and cameras, my car (Toyota 86, ZN6), desk setup, and side projects, served at `necotan-log.com`.
+**necotan log.**: a personal blog about photography and cameras, my car (Toyota 86, ZN6), and monthly logs, served at `necotan-log.com`.
 Article format, embeds, link cards, and the Node.js version policy are in `README.md`.
 
 - Astro 7 (static output) with Content Collections and MDX, Tailwind CSS v4, `@lucide/astro`, Pagefind.
@@ -75,7 +75,7 @@ Read `docs/design.md` before changing UI, colors, navigation, or article layout.
 ## Git workflow
 
 - MUST NOT run `git commit`, `push`, `checkout -b`, PR creation, `merge`, or `pull`. The user runs them.
-- At the start of work, propose a branch name (`feature/xxx` or `fix/xxx`). Say no branch is needed only when the change touches nothing that ships: docs, README, CLAUDE.md, or code comments. Articles in `src/content/blog/` are the exception and go directly to main. Changes to UI text, CSS, config, or dependencies need a branch.
+- At the start of work, propose a branch name (`feature/xxx` or `fix/xxx`). Say no branch is needed only when the change touches nothing that ships: docs, README, CLAUDE.md, or code comments. Articles in `src/content/blog/` are the exception: they may go directly to main or ride along in the current branch, so do not ask the user to split them out. Changes to UI text, CSS, config, or dependencies need a branch.
 - After code changes, run `git status` and `git diff` (plus `git diff --staged` if anything is staged), then propose a commit message based on the actual diff.
 
 ## Commit messages

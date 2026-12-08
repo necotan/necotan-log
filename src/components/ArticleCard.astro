@@ -6,7 +6,6 @@ import { categoryLabels, type Category } from '../lib/categories';
 interface Props {
   href: string;
   title: string;
-  description: string;
   pubDate: Date;
   category: Category;
   heroImage?: string;
@@ -14,7 +13,7 @@ interface Props {
   headingLevel?: 2 | 3;
 }
 
-const { href, title, description, pubDate, category, heroImage, headingLevel = 2 } = Astro.props;
+const { href, title, pubDate, category, heroImage, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 3 ? 'h3' : 'h2';
 
 const formattedDate = pubDate.toLocaleDateString('en-US', {
@@ -47,7 +46,6 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     <Heading class="mt-3 line-clamp-2 text-base font-semibold text-fg">
       <span class="card-title-underline">{title}</span>
     </Heading>
-    <p class="mt-1 line-clamp-2 text-xs text-fg-muted">{description}</p>
     <div class="mt-2 flex items-center gap-2 text-xs text-fg-muted">
       {/* カード全体が1つのリンクのため、カテゴリだけ押せるように見えないよう塗りを付けない */}
       <span class="font-medium">{categoryLabels[category]}</span>

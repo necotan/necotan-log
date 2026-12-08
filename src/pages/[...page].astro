@@ -34,7 +34,6 @@ const { page } = Astro.props as { page: Page<CollectionEntry<'blog'>> };
               <ArticleCard
                 href={`/blog/${post.id}/`}
                 title={post.data.title}
-                description={post.data.description}
                 pubDate={post.data.pubDate}
                 category={post.data.category}
                 heroImage={post.data.heroImage}
