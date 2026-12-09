@@ -54,10 +54,11 @@ function renderResult(template: HTMLTemplateElement, data: PagefindResultData): 
   const item = fragment.querySelector('li');
   const link = fragment.querySelector('a');
   const image = fragment.querySelector('img');
-  const meta = fragment.querySelector('.search-result-meta');
+  const category = fragment.querySelector('.search-result-category');
+  const date = fragment.querySelector('.search-result-date');
   const title = fragment.querySelector('.search-result-title');
   const excerpt = fragment.querySelector('.search-result-excerpt');
-  if (!item || !link || !image || !meta || !title || !excerpt) return null;
+  if (!item || !link || !image || !category || !date || !title || !excerpt) return null;
 
   link.href = data.url;
   // heroImageのない記事は、記事カードと同じく枠だけを残して画像を表示しない
@@ -66,7 +67,8 @@ function renderResult(template: HTMLTemplateElement, data: PagefindResultData): 
   } else {
     image.remove();
   }
-  meta.textContent = [data.meta.category, data.meta.date].filter(Boolean).join(' / ');
+  category.textContent = data.meta.category ?? '';
+  date.textContent = data.meta.date ?? '';
   title.textContent = data.meta.title ?? '';
   // Pagefindの抜粋は本文をエスケープ済みで、<mark>だけを含む
   excerpt.innerHTML = data.excerpt;

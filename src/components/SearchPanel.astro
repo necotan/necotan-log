@@ -45,7 +45,10 @@ import { Search, X } from '@lucide/astro';
         <img alt="" loading="lazy" class="size-full object-cover" />
       </span>
       <span class="flex min-w-0 flex-1 flex-col gap-1">
-        <span class="search-result-meta text-xs text-fg-muted"></span>
+        <span class="flex items-center gap-2 text-xs text-fg-muted">
+          <span class="search-result-category font-medium empty:hidden"></span>
+          <span class="search-result-date empty:hidden"></span>
+        </span>
         <span class="search-result-title line-clamp-2 text-sm font-semibold text-fg"></span>
         <span class="search-result-excerpt line-clamp-2 text-xs leading-relaxed text-fg-muted"></span>
       </span>

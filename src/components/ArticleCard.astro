@@ -49,7 +49,6 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     <div class="mt-2 flex items-center gap-2 text-xs text-fg-muted">
       {/* カード全体が1つのリンクのため、カテゴリだけ押せるように見えないよう塗りを付けない */}
       <span class="font-medium">{categoryLabels[category]}</span>
-      <span aria-hidden="true">/</span>
       <time datetime={pubDate.toISOString()}>{formattedDate}</time>
     </div>
   </a>
