@@ -28,7 +28,7 @@ Design decisions for necotan log. Read this before changing UI, colors, navigati
 
 ## Buttons and pills
 
-- Clickable pills (category filter, article category and tags, tag index, share button, pagination) use `.pill` plus one of the variants in `global.css`. Outlined pills with muted text were hard to recognize as clickable, so pills are filled and have no border.
+- Clickable pills (category filter, article tags, tag index, share button, pagination) use `.pill` plus one of the variants in `global.css`. Outlined pills with muted text were hard to recognize as clickable, so pills are filled and have no border.
   - `.pill-default`: `chip-bg` fill with `fg` text.
   - `.pill-active`: inverted (`fg` fill, `bg` text). Use it only for the selected state, with `aria-current`. Actions such as Share on X use `.pill-default`; an inverted action button stood out too much in the monochrome layout.
 - Keyboard focus uses one rule for every element: `:focus-visible` in the base layer of `global.css` draws a 2px `fg` outline. Do not add `focus-visible:outline-*` classes per element. An element that shows focus another way, such as the fill on search results, opts out with `focus-visible:outline-none`.
@@ -41,7 +41,7 @@ Design decisions for necotan log. Read this before changing UI, colors, navigati
 ## Navigation
 
 - PC: the header shows every item in `navItems` (`src/lib/navigation.ts`).
-- Categories are not in the header. They duplicated the category pills on the home page, and the pills on the home page, category pages, and articles already link to every category.
+- Categories are not in the header. They duplicated the category pills on the home page, and the pills on the home page and category pages and the article breadcrumb already link to every category.
 - A nav item is selected when the URL starts with its `href` or one of its `activePrefixes`. Tag pages (`/tag/...`) select Tags.
 - Footer: only a Privacy Policy link sits in small text just above the copyright line. Do not repeat the header items there. All footer rows share one `gap` so the spacing stays even; do not add per-row margins.
 - Archive: on PC, the list and a 240px right column use the same grid as articles and About, so the list does not end with empty space on the right. The column lists categories and years with post counts; categories without posts are left out because their pages would be empty. On mobile the column is hidden.
@@ -49,5 +49,6 @@ Design decisions for necotan log. Read this before changing UI, colors, navigati
 
 ## Articles
 
+- Header order: breadcrumb, title, date and reading time, then tag pills. The category appears only in the breadcrumb; a category pill next to it repeated the same link, and pills above the title pushed it down.
 - The TOC is generated from h2/h3. When an article has no headings, render no TOC block.
 - No comment section. Share buttons replace it (currently X only).
