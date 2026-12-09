@@ -124,39 +124,33 @@ const breadcrumbJsonLd = {
             Home
           </a>
           <ChevronRight class="size-3.5 shrink-0" aria-hidden="true" />
-          <a href={`/category/${category}/`} class="shrink-0 text-fg-muted hover:text-fg">
+          <a
+            href={`/category/${category}/`}
+            data-pagefind-meta="category"
+            class="shrink-0 text-fg-muted hover:text-fg"
+          >
             {categoryLabels[category]}
           </a>
           <ChevronRight class="size-3.5 shrink-0" aria-hidden="true" />
           <span class="min-w-0 truncate font-medium text-fg" aria-current="page">{fileName}</span>
         </nav>
 
-        <div class="mt-5 flex flex-wrap items-center gap-2">
-          <a
-            href={`/category/${category}/`}
-            data-pagefind-meta="category"
-            data-pagefind-ignore
-            class="pill pill-default px-3 py-2 text-xs font-semibold md:py-1"
-          >
-            {categoryLabels[category]}
-          </a>
-          {
-            tags &&
-              tags.map((tag) => (
-                <a
-                  href={tagHref(tag)}
-                  class="pill pill-default px-3 py-2 text-xs font-medium md:py-1"
-                >
-                  #{tag}
-                </a>
-              ))
-          }
-        </div>
-        <h1 class="mt-4 text-3xl font-semibold tracking-tight text-fg">{title}</h1>
+        <h1 class="mt-5 text-3xl font-semibold tracking-tight text-fg">{title}</h1>
         <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-fg-muted" data-pagefind-ignore>
           <time datetime={pubDate.toISOString()} data-pagefind-meta="date">{formattedDate}</time>
           <span>{readingMinutes} min read</span>
         </div>
+        {
+          tags && tags.length > 0 && (
+            <div class="mt-4 flex flex-wrap items-center gap-2" data-pagefind-ignore>
+              {tags.map((tag) => (
+                <a href={tagHref(tag)} class="pill pill-default px-3 py-2 text-xs font-medium md:py-1">
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )
+        }
       </header>
 
       {
