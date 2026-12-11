@@ -47,7 +47,7 @@
 │   │       └── 2026/     # 例: 2026-08-01.md
 │   ├── content.config.ts # 記事のフロントマタースキーマ(zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
-│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeImageGrid.ts, linkCard.ts など
+│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts など
 │   ├── pages/            # ルーティング([...page](トップ・ページネーション), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404 など)
 │   └── styles/           # global.css
 ├── public/
@@ -102,7 +102,7 @@ draft: false # trueにすると記事ページ自体を生成せず、一覧・R
 
 ### 縦写真のペア表示(image-grid)
 
-Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehypeプラグイン [src/lib/rehypeImageGrid.ts](src/lib/rehypeImageGrid.ts) が該当段落を `<div class="image-grid">` に変換する。
+Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehypeプラグイン [src/lib/rehypeArticleImages.ts](src/lib/rehypeArticleImages.ts) が該当段落を `<div class="image-grid">` に変換する。
 
 ```md
 ![](https://images.necotan-log.com/... "vertical")
@@ -112,6 +112,20 @@ Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehy
 - 変換条件：子要素が `<img>`(と空白テキスト)のみの `<p>` で、`<img>` がちょうど2つ、かつ両方の `title` が `vertical` であること。条件を満たさない段落は `<p>` のまま出力する。
 - レイアウト：`global.css` の `.article-body .image-grid` で2カラムのCSS Gridにする(639px以下は1カラム)。
 - 画像のみの `<p>` では、ツールチップとして表示されないよう `title="vertical"` を出力前に削除する。
+
+### 画像のキャプション
+
+画像の次の行にイタリック(`*...*`)の行を書くと、同じプラグインが該当段落を `<figure>` に変換し、その文字列を `<figcaption>` にする。
+
+```md
+![](https://images.necotan-log.com/...)
+*キャプション*
+```
+
+- 画像とキャプションの間に空行を入れない。空行を入れると、別のイタリックの段落になる。
+- `<figcaption>` には `<em>` の中身だけを移すため、キャプションは斜体にならない。中のリンクはそのまま残る。
+- 縦写真のペアの後に書くと、2枚に対するキャプションになる(`image-grid` と `<figcaption>` 1つを `<figure>` で囲む)。
+- スタイル：`global.css` の `.article-body figcaption`(`fg-muted`、小さめの文字)。
 
 ### 埋め込み・リンクカード
 

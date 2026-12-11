@@ -47,7 +47,7 @@
 │   │       └── 2026/     # e.g. 2026-08-01.md
 │   ├── content.config.ts # Article frontmatter schema (zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
-│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeImageGrid.ts, linkCard.ts, etc.
+│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts, etc.
 │   ├── pages/            # Routes ([...page] (top and pagination), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404, etc.)
 │   └── styles/           # global.css
 ├── public/
@@ -102,7 +102,7 @@ To publish a draft, move the file to `src/content/blog/<year>/` and commit it.
 
 ### Pairing Vertical Photos (image-grid)
 
-Put the marker `vertical` in the title of Markdown images, and the rehype plugin [src/lib/rehypeImageGrid.ts](src/lib/rehypeImageGrid.ts) converts the paragraph into `<div class="image-grid">`.
+Put the marker `vertical` in the title of Markdown images, and the rehype plugin [src/lib/rehypeArticleImages.ts](src/lib/rehypeArticleImages.ts) converts the paragraph into `<div class="image-grid">`.
 
 ```md
 ![](https://images.necotan-log.com/... "vertical")
@@ -112,6 +112,20 @@ Put the marker `vertical` in the title of Markdown images, and the rehype plugin
 - Conditions: a `<p>` whose children are only `<img>` elements (and whitespace text), with exactly two `<img>` elements, both with `title` set to `vertical`. Paragraphs that don't match stay as `<p>`.
 - Layout: `.article-body .image-grid` in `global.css` makes it a two-column CSS Grid (one column at 639px and below).
 - In image-only `<p>` elements, `title="vertical"` is removed before output so it doesn't show as a tooltip.
+
+### Image Captions
+
+Write an italic line (`*...*`) on the line right after an image, and the same plugin converts the paragraph into `<figure>` with that text as `<figcaption>`.
+
+```md
+![](https://images.necotan-log.com/...)
+*Caption text*
+```
+
+- Do not leave a blank line between the image and the caption; a blank line makes it a separate italic paragraph.
+- Only the contents of `<em>` go into `<figcaption>`, so the caption is not italic. Links inside it are kept.
+- After a vertical photo pair, the caption applies to both photos: `<figure>` wraps the `image-grid` and one `<figcaption>`.
+- Style: `.article-body figcaption` in `global.css` (`fg-muted`, small text).
 
 ### Embeds and Link Cards
 

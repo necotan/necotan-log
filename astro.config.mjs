@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
-import rehypeImageGrid from './src/lib/rehypeImageGrid.ts';
+import rehypeArticleImages from './src/lib/rehypeArticleImages.ts';
 import rehypeEmbed from './src/lib/rehypeEmbed.ts';
 import rehypeArticleCheck from './src/lib/rehypeArticleCheck.ts';
 
@@ -29,7 +29,7 @@ export default defineConfig({
       type: 'shiki',
       excludeLangs: ['math', 'embed'],
     },
-    processor: unified({ rehypePlugins: [rehypeArticleCheck, rehypeImageGrid, rehypeEmbed] }),
+    processor: unified({ rehypePlugins: [rehypeArticleCheck, rehypeArticleImages, rehypeEmbed] }),
   },
 
   vite: {
