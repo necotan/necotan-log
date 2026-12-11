@@ -333,15 +333,49 @@ html {
     text-align: center;
   }
 
-  .article-body .caption-left > figcaption {
-    text-align: left;
-  }
-
-  .article-body .caption-center > figcaption {
+  .article-body .photo-exif {
+    color: var(--fg-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
     text-align: center;
   }
 
-  .article-body .caption-right > figcaption {
+  .article-body figcaption .photo-exif {
+    margin-top: 0.125rem;
+  }
+
+  .article-body .image-item .photo-exif {
+    margin-top: 0.5rem;
+  }
+
+  /*
+    折り返しは項目の切れ目だけで起こし、レンズ名や撮影設定の途中では改行しない
+    span同士の間には空白が無く、inlineのままでは改行位置が無いため列幅からはみ出す。inline-blockなら境目で折り返せる
+    区切りは::afterにして、折り返したとき次の行の先頭ではなく前の行の末尾に残す
+  */
+  .article-body .photo-exif span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .article-body .photo-exif span:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.5em;
+  }
+
+  .article-body .caption-left figcaption,
+  .article-body .caption-left .photo-exif {
+    text-align: left;
+  }
+
+  .article-body .caption-center figcaption,
+  .article-body .caption-center .photo-exif {
+    text-align: center;
+  }
+
+  .article-body .caption-right figcaption,
+  .article-body .caption-right .photo-exif {
     text-align: right;
   }
 

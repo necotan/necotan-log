@@ -78,6 +78,8 @@ tags: ["tag1", "tag2"] # Used to generate /tag/[tag]/ pages
 heroImage: "https://images.necotan-log.com/..." # Thumbnail for list cards, OGP, and search results (if unset, the card shows a placeholder and OGP uses og-default.png)
 showHeroImage: false # If true, heroImage is also shown above the body on the article page (default: false)
 captionAlign: left # Optional. Default alignment of photo captions in this article (left, center, right; site default: center)
+gear: { camera: xt5, lens: xf18-55 } # Optional. Default gear for the photo settings below (see Photo Settings)
+exif: { DSCF9209: { focal: 55, f: 4, ss: 1/250, iso: 160 } } # Optional. Photo settings by file name
 draft: false # If true, the article page is not generated and the article is excluded from lists and RSS
 ---
 ```
@@ -138,6 +140,27 @@ Captions are centered by default. Two settings change this; the more specific on
 
 - The plugin adds `caption-left` / `caption-center` / `caption-right` to `<figure>` only when 1 or 2 is set, so the site default lives only in CSS.
 - Any other value (e.g. `{centre}`) fails the build. The frontmatter value is checked by the schema in `content.config.ts`.
+
+### Photo Settings (EXIF)
+
+EXIF is not read from the files. Write the camera, lens, and settings by hand in the frontmatter, and the same plugin shows them in small text under the photo.
+
+```yaml
+gear: { camera: xt5, lens: xf18-55 } # Defaults for every photo in the article (optional)
+exif:
+  DSCF9209: { focal: 55, f: 4, ss: 1/250, iso: 160 }      # Key: file name without extension
+  DSCF0249: { lens: xf35, f: 2, ss: 1/1000, iso: 125 }    # Overrides the lens only
+  R0001234: { camera: gr3x, lens: null, iso: 200 }        # null hides the lens (fixed-lens cameras; gr3x is an example, not registered)
+```
+
+- Gear IDs and display names: [src/lib/gear.ts](src/lib/gear.ts). Add a line there when you get new gear. An unknown ID fails the build.
+- Fields: `focal` (mm), `f`, `ss` (`1/250` or seconds such as `2`), `iso`. All are optional; missing ones are not shown.
+- Output: `<div class="photo-exif">` with camera, lens, and settings separated by `·`. It wraps only between these items.
+  - Single photo: inside `<figcaption>`, below the caption.
+  - Vertical pair or several photos: directly under each photo (`<div class="image-item">`), so it is clear which photo it belongs to.
+- It follows the caption alignment (`captionAlign` and `{left}` etc.).
+- A file name in `exif` that is not in the body fails the build, to catch typos.
+- Photos not listed in `exif` stay as before.
 
 ### Embeds and Link Cards
 

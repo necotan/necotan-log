@@ -78,6 +78,8 @@ tags: ["タグ1", "タグ2"] # /tag/[tag]/ ページ生成に使用する
 heroImage: "https://images.necotan-log.com/..." # 一覧カード、OGP、検索結果のサムネイル(未設定の場合、カードはプレースホルダー、OGPは og-default.png になる)
 showHeroImage: false # trueにすると記事ページの本文上部にもheroImageを表示する(デフォルトはfalse)
 captionAlign: left # 任意。この記事の写真キャプションの既定の揃え方(left、center、right。未指定ならサイト全体の既定値の中央揃え)
+gear: { camera: xt5, lens: xf18-55 } # 任意。撮影情報の既定の機材(「撮影情報」の節を参照)
+exif: { DSCF9209: { focal: 55, f: 4, ss: 1/250, iso: 160 } } # 任意。ファイル名ごとの撮影情報
 draft: false # trueにすると記事ページ自体を生成せず、一覧・RSSからも除外される
 ---
 ```
@@ -138,6 +140,27 @@ Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehy
 
 - プラグインは 1 か 2 の指定があるときだけ `<figure>` に `caption-left` / `caption-center` / `caption-right` を付ける。サイト全体の既定値は CSS にだけ持たせる。
 - それ以外の値(例：`{centre}`)はビルドエラーになる。frontmatter の値は `content.config.ts` のスキーマで検証する。
+
+### 撮影情報(EXIF)
+
+EXIFはファイルから読み取らない。カメラ、レンズ、撮影設定をfrontmatterに手で書くと、同じプラグインが写真の下に小さく表示する。
+
+```yaml
+gear: { camera: xt5, lens: xf18-55 } # 記事内の全写真の既定値(任意)
+exif:
+  DSCF9209: { focal: 55, f: 4, ss: 1/250, iso: 160 }      # キーは拡張子なしのファイル名
+  DSCF0249: { lens: xf35, f: 2, ss: 1/1000, iso: 125 }    # レンズだけ上書き
+  R0001234: { camera: gr3x, lens: null, iso: 200 }        # nullでレンズ名を出さない(レンズ一体型カメラ。gr3xは例で未登録)
+```
+
+- 機材のIDと表示名：[src/lib/gear.ts](src/lib/gear.ts)。機材を買い足したらここに1行足す。登録されていないIDはビルドエラーになる。
+- 項目：`focal`(mm)、`f`、`ss`(`1/250` または `2` のような秒数)、`iso`。すべて任意で、書いていない項目は表示しない。
+- 出力：カメラ、レンズ、撮影設定を `·` で区切った `<div class="photo-exif">`。折り返しはこの項目の切れ目でだけ起こる。
+  - 1枚の写真：`<figcaption>` の中、キャプションの下。
+  - 縦写真のペアや複数枚：どの写真の情報か分かるよう、各写真の直下(`<div class="image-item">`)。
+- キャプションの揃え方(`captionAlign` や `{left}` など)に従う。
+- `exif` に本文に無いファイル名があると、打ち間違いに気づけるようビルドエラーにする。
+- `exif` に書いていない写真はこれまでどおり。
 
 ### 埋め込み・リンクカード
 
