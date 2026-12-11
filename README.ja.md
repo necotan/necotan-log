@@ -77,6 +77,7 @@ category: essay # (photo、life、essay)
 tags: ["タグ1", "タグ2"] # /tag/[tag]/ ページ生成に使用する
 heroImage: "https://images.necotan-log.com/..." # 一覧カード、OGP、検索結果のサムネイル(未設定の場合、カードはプレースホルダー、OGPは og-default.png になる)
 showHeroImage: false # trueにすると記事ページの本文上部にもheroImageを表示する(デフォルトはfalse)
+captionAlign: left # 任意。この記事の写真キャプションの既定の揃え方(left、center、right。未指定ならサイト全体の既定値の中央揃え)
 draft: false # trueにすると記事ページ自体を生成せず、一覧・RSSからも除外される
 ---
 ```
@@ -126,6 +127,17 @@ Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehy
 - `<figcaption>` には `<em>` の中身だけを移すため、キャプションは斜体にならない。中のリンクはそのまま残る。
 - 縦写真のペアの後に書くと、2枚に対するキャプションになる(`image-grid` と `<figcaption>` 1つを `<figure>` で囲む)。
 - スタイル：`global.css` の `.article-body figcaption`(`fg-muted`、小さめの文字)。
+
+#### キャプションの揃え方
+
+既定は中央揃え。次の指定で変更でき、より個別の指定が優先される。
+
+1. キャプションごと：イタリックの直後に `{left}`、`{center}`、`{right}` を書く(例：`*キャプション*{right}`)。この指定は出力から削除される。
+2. 記事ごと：frontmatter に `captionAlign: left`(または `center` / `right`)を書く。1 の指定がない、記事内のすべてのキャプションに効く。
+3. サイト全体：`global.css` の `.article-body figcaption` の `text-align: center`。
+
+- プラグインは 1 か 2 の指定があるときだけ `<figure>` に `caption-left` / `caption-center` / `caption-right` を付ける。サイト全体の既定値は CSS にだけ持たせる。
+- それ以外の値(例：`{centre}`)はビルドエラーになる。frontmatter の値は `content.config.ts` のスキーマで検証する。
 
 ### 埋め込み・リンクカード
 

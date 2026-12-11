@@ -1,6 +1,7 @@
 import type { Element, ElementContent, Root, RootContent } from 'hast';
 import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
+import { CAPTION_ALIGNS, isCaptionAlign } from './captionAlign.ts';
 
 function isImgElement(node: RootContent): node is Element {
   return node.type === 'element' && node.tagName === 'img';
@@ -28,6 +29,9 @@ function stripPortraitMarker(node: Element): void {
   }
 }
 
+// キャプションの直後に *...*{right} のように書く。Markdownでは{}は特別な意味を持たず、<em>の後ろのテキストとして残る
+const ALIGN_MARKER = /^\{(.*)\}$/;
+
 function createImageGrid(images: Element[]): Element {
   return { type: 'element', tagName: 'div', properties: { className: ['image-grid'] }, children: images };
 }
@@ -36,14 +40,29 @@ function createImageGrid(images: Element[]): Element {
 // - PORTRAIT_MARKER付き画像がちょうど2枚なら image-grid にまとめる
 // - 画像の直後の行がイタリック (*...*) だけなら、<figure>にしてその内容を<figcaption>にする
 //   (イタリック自体は日本語では読みにくいため、<em>の中身だけを移す)
+// - キャプションの揃え方は キャプション直後の{...} > frontmatterのcaptionAlign > CSSの既定値(中央) の順で決まる
+//   どちらの指定もなければクラスを付けず、既定値はCSSだけに持たせる
 // title属性はツールチップ化を防ぐため出力前に除去する
-const rehypeArticleImages: Plugin<[], Root> = () => (tree) => {
+const rehypeArticleImages: Plugin<[], Root> = () => (tree, file) => {
+  const frontmatterAlign: unknown = file.data.astro?.frontmatter?.captionAlign;
+  const articleAlign = isCaptionAlign(frontmatterAlign) ? frontmatterAlign : undefined;
+
   visit(tree, 'element', (node: Element) => {
     if (node.tagName !== 'p') {
       return;
     }
 
-    const meaningful = node.children.filter((child) => !isSeparator(child));
+    let meaningful = node.children.filter((child) => !isSeparator(child));
+    let alignMarker: string | undefined;
+    const trailing = meaningful.at(-1);
+    const beforeTrailing = meaningful.at(-2);
+    if (trailing?.type === 'text' && beforeTrailing && isEmElement(beforeTrailing)) {
+      alignMarker = ALIGN_MARKER.exec(trailing.value.trim())?.[1];
+      if (alignMarker !== undefined) {
+        meaningful = meaningful.slice(0, -1);
+      }
+    }
+
     const lastChild = meaningful.at(-1);
     const caption = lastChild && isEmElement(lastChild) ? lastChild : undefined;
     const imageCandidates = caption ? meaningful.slice(0, -1) : meaningful;
@@ -57,6 +76,10 @@ const rehypeArticleImages: Plugin<[], Root> = () => (tree) => {
     images.forEach(stripPortraitMarker);
 
     if (caption) {
+      if (alignMarker !== undefined && !isCaptionAlign(alignMarker)) {
+        file.fail(`キャプションの揃え方 {${alignMarker}} は ${CAPTION_ALIGNS.map((a) => `{${a}}`).join(' ')} のどれかにしてください`, node);
+      }
+      const align = alignMarker ?? articleAlign;
       const figcaption: Element = {
         type: 'element',
         tagName: 'figcaption',
@@ -65,6 +88,7 @@ const rehypeArticleImages: Plugin<[], Root> = () => (tree) => {
       };
       const content: ElementContent[] = isPortraitPair ? [createImageGrid(images)] : images;
       node.tagName = 'figure';
+      node.properties = align ? { className: [`caption-${align}`] } : {};
       node.children = [...content, figcaption];
       return;
     }

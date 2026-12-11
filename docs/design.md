@@ -51,4 +51,5 @@ Design decisions for necotan log. Read this before changing UI, colors, navigati
 
 - Header order: breadcrumb, title, date and reading time, then tag pills. The category appears only in the breadcrumb; a category pill next to it repeated the same link, and pills above the title pushed it down.
 - The TOC is generated from h2/h3. When an article has no headings, render no TOC block.
+- Photo captions are small `fg-muted` text, centered by default. An article can change the default with `captionAlign`, and a single caption with `{left}` / `{center}` / `{right}` (see README).
 - No comment section. Share buttons replace it (currently X only).

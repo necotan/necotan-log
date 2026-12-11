@@ -77,6 +77,7 @@ category: essay # (photo, life, essay)
 tags: ["tag1", "tag2"] # Used to generate /tag/[tag]/ pages
 heroImage: "https://images.necotan-log.com/..." # Thumbnail for list cards, OGP, and search results (if unset, the card shows a placeholder and OGP uses og-default.png)
 showHeroImage: false # If true, heroImage is also shown above the body on the article page (default: false)
+captionAlign: left # Optional. Default alignment of photo captions in this article (left, center, right; site default: center)
 draft: false # If true, the article page is not generated and the article is excluded from lists and RSS
 ---
 ```
@@ -126,6 +127,17 @@ Write an italic line (`*...*`) on the line right after an image, and the same pl
 - Only the contents of `<em>` go into `<figcaption>`, so the caption is not italic. Links inside it are kept.
 - After a vertical photo pair, the caption applies to both photos: `<figure>` wraps the `image-grid` and one `<figcaption>`.
 - Style: `.article-body figcaption` in `global.css` (`fg-muted`, small text).
+
+#### Caption Alignment
+
+Captions are centered by default. Two settings change this; the more specific one wins.
+
+1. Per caption: write `{left}`, `{center}`, or `{right}` right after the italic line, e.g. `*Caption text*{right}`. The marker is removed from the output.
+2. Per article: set `captionAlign: left` (or `center` / `right`) in the frontmatter. It applies to every caption in the article without its own marker.
+3. Site default: `text-align: center` on `.article-body figcaption` in `global.css`.
+
+- The plugin adds `caption-left` / `caption-center` / `caption-right` to `<figure>` only when 1 or 2 is set, so the site default lives only in CSS.
+- Any other value (e.g. `{centre}`) fails the build. The frontmatter value is checked by the schema in `content.config.ts`.
 
 ### Embeds and Link Cards
 
