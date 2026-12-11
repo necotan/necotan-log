@@ -325,6 +325,26 @@ html {
     }
   }
 
+  .article-body figcaption {
+    margin-top: 0.5rem;
+    color: var(--fg-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .article-body .caption-left > figcaption {
+    text-align: left;
+  }
+
+  .article-body .caption-center > figcaption {
+    text-align: center;
+  }
+
+  .article-body .caption-right > figcaption {
+    text-align: right;
+  }
+
   .article-body code {
     background-color: var(--surface);
     padding: 0.15rem 0.4rem;

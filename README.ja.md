@@ -47,7 +47,7 @@
 │   │       └── 2026/     # 例: 2026-08-01.md
 │   ├── content.config.ts # 記事のフロントマタースキーマ(zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
-│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeImageGrid.ts, linkCard.ts など
+│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts など
 │   ├── pages/            # ルーティング([...page](トップ・ページネーション), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404 など)
 │   └── styles/           # global.css
 ├── public/
@@ -77,6 +77,7 @@ category: essay # (photo、life、essay)
 tags: ["タグ1", "タグ2"] # /tag/[tag]/ ページ生成に使用する
 heroImage: "https://images.necotan-log.com/..." # 一覧カード、OGP、検索結果のサムネイル(未設定の場合、カードはプレースホルダー、OGPは og-default.png になる)
 showHeroImage: false # trueにすると記事ページの本文上部にもheroImageを表示する(デフォルトはfalse)
+captionAlign: left # 任意。この記事の写真キャプションの既定の揃え方(left、center、right。未指定ならサイト全体の既定値の中央揃え)
 draft: false # trueにすると記事ページ自体を生成せず、一覧・RSSからも除外される
 ---
 ```
@@ -102,7 +103,7 @@ draft: false # trueにすると記事ページ自体を生成せず、一覧・R
 
 ### 縦写真のペア表示(image-grid)
 
-Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehypeプラグイン [src/lib/rehypeImageGrid.ts](src/lib/rehypeImageGrid.ts) が該当段落を `<div class="image-grid">` に変換する。
+Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehypeプラグイン [src/lib/rehypeArticleImages.ts](src/lib/rehypeArticleImages.ts) が該当段落を `<div class="image-grid">` に変換する。
 
 ```md
 ![](https://images.necotan-log.com/... "vertical")
@@ -112,6 +113,31 @@ Markdown画像のtitle記法でマーカー `vertical` を指定すると、rehy
 - 変換条件：子要素が `<img>`(と空白テキスト)のみの `<p>` で、`<img>` がちょうど2つ、かつ両方の `title` が `vertical` であること。条件を満たさない段落は `<p>` のまま出力する。
 - レイアウト：`global.css` の `.article-body .image-grid` で2カラムのCSS Gridにする(639px以下は1カラム)。
 - 画像のみの `<p>` では、ツールチップとして表示されないよう `title="vertical"` を出力前に削除する。
+
+### 画像のキャプション
+
+画像の次の行にイタリック(`*...*`)の行を書くと、同じプラグインが該当段落を `<figure>` に変換し、その文字列を `<figcaption>` にする。
+
+```md
+![](https://images.necotan-log.com/...)
+*キャプション*
+```
+
+- 画像とキャプションの間に空行を入れない。空行を入れると、別のイタリックの段落になる。
+- `<figcaption>` には `<em>` の中身だけを移すため、キャプションは斜体にならない。中のリンクはそのまま残る。
+- 縦写真のペアの後に書くと、2枚に対するキャプションになる(`image-grid` と `<figcaption>` 1つを `<figure>` で囲む)。
+- スタイル：`global.css` の `.article-body figcaption`(`fg-muted`、小さめの文字)。
+
+#### キャプションの揃え方
+
+既定は中央揃え。次の指定で変更でき、より個別の指定が優先される。
+
+1. キャプションごと：イタリックの直後に `{left}`、`{center}`、`{right}` を書く(例：`*キャプション*{right}`)。この指定は出力から削除される。
+2. 記事ごと：frontmatter に `captionAlign: left`(または `center` / `right`)を書く。1 の指定がない、記事内のすべてのキャプションに効く。
+3. サイト全体：`global.css` の `.article-body figcaption` の `text-align: center`。
+
+- プラグインは 1 か 2 の指定があるときだけ `<figure>` に `caption-left` / `caption-center` / `caption-right` を付ける。サイト全体の既定値は CSS にだけ持たせる。
+- それ以外の値(例：`{centre}`)はビルドエラーになる。frontmatter の値は `content.config.ts` のスキーマで検証する。
 
 ### 埋め込み・リンクカード
 

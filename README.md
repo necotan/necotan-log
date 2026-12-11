@@ -47,7 +47,7 @@
 │   │       └── 2026/     # e.g. 2026-08-01.md
 │   ├── content.config.ts # Article frontmatter schema (zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
-│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeImageGrid.ts, linkCard.ts, etc.
+│   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts, etc.
 │   ├── pages/            # Routes ([...page] (top and pagination), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404, etc.)
 │   └── styles/           # global.css
 ├── public/
@@ -77,6 +77,7 @@ category: essay # (photo, life, essay)
 tags: ["tag1", "tag2"] # Used to generate /tag/[tag]/ pages
 heroImage: "https://images.necotan-log.com/..." # Thumbnail for list cards, OGP, and search results (if unset, the card shows a placeholder and OGP uses og-default.png)
 showHeroImage: false # If true, heroImage is also shown above the body on the article page (default: false)
+captionAlign: left # Optional. Default alignment of photo captions in this article (left, center, right; site default: center)
 draft: false # If true, the article page is not generated and the article is excluded from lists and RSS
 ---
 ```
@@ -102,7 +103,7 @@ To publish a draft, move the file to `src/content/blog/<year>/` and commit it.
 
 ### Pairing Vertical Photos (image-grid)
 
-Put the marker `vertical` in the title of Markdown images, and the rehype plugin [src/lib/rehypeImageGrid.ts](src/lib/rehypeImageGrid.ts) converts the paragraph into `<div class="image-grid">`.
+Put the marker `vertical` in the title of Markdown images, and the rehype plugin [src/lib/rehypeArticleImages.ts](src/lib/rehypeArticleImages.ts) converts the paragraph into `<div class="image-grid">`.
 
 ```md
 ![](https://images.necotan-log.com/... "vertical")
@@ -112,6 +113,31 @@ Put the marker `vertical` in the title of Markdown images, and the rehype plugin
 - Conditions: a `<p>` whose children are only `<img>` elements (and whitespace text), with exactly two `<img>` elements, both with `title` set to `vertical`. Paragraphs that don't match stay as `<p>`.
 - Layout: `.article-body .image-grid` in `global.css` makes it a two-column CSS Grid (one column at 639px and below).
 - In image-only `<p>` elements, `title="vertical"` is removed before output so it doesn't show as a tooltip.
+
+### Image Captions
+
+Write an italic line (`*...*`) on the line right after an image, and the same plugin converts the paragraph into `<figure>` with that text as `<figcaption>`.
+
+```md
+![](https://images.necotan-log.com/...)
+*Caption text*
+```
+
+- Do not leave a blank line between the image and the caption; a blank line makes it a separate italic paragraph.
+- Only the contents of `<em>` go into `<figcaption>`, so the caption is not italic. Links inside it are kept.
+- After a vertical photo pair, the caption applies to both photos: `<figure>` wraps the `image-grid` and one `<figcaption>`.
+- Style: `.article-body figcaption` in `global.css` (`fg-muted`, small text).
+
+#### Caption Alignment
+
+Captions are centered by default. Two settings change this; the more specific one wins.
+
+1. Per caption: write `{left}`, `{center}`, or `{right}` right after the italic line, e.g. `*Caption text*{right}`. The marker is removed from the output.
+2. Per article: set `captionAlign: left` (or `center` / `right`) in the frontmatter. It applies to every caption in the article without its own marker.
+3. Site default: `text-align: center` on `.article-body figcaption` in `global.css`.
+
+- The plugin adds `caption-left` / `caption-center` / `caption-right` to `<figure>` only when 1 or 2 is set, so the site default lives only in CSS.
+- Any other value (e.g. `{centre}`) fails the build. The frontmatter value is checked by the schema in `content.config.ts`.
 
 ### Embeds and Link Cards
 
