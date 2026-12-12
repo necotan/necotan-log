@@ -4,10 +4,11 @@ export const CAMERAS = {
   xt5: 'FUJIFILM X-T5',
 } as const;
 
+// zoom: 単焦点はレンズ名に焦点距離が含まれるため、ズームのときだけ撮影情報に焦点距離を出す
 export const LENSES = {
-  'xf18-55': 'XF18-55mmF2.8-4 R LM OIS',
-  xf23: 'XF23mmF1.4 R',
-  xf35: 'XF35mmF2 R WR',
+  'xf18-55': { name: 'XF18-55mmF2.8-4 R LM OIS', zoom: true },
+  xf23: { name: 'XF23mmF1.4 R', zoom: false },
+  xf35: { name: 'XF35mmF2 R WR', zoom: false },
 } as const;
 
 export type CameraId = keyof typeof CAMERAS;
