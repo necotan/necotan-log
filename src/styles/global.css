@@ -349,19 +349,8 @@ html {
     margin-top: 0.5rem;
   }
 
-  /*
-    折り返しは項目の切れ目だけで起こし、レンズ名や撮影設定の途中では改行しない
-    span同士の間には空白が無く、inlineのままでは改行位置が無いため列幅からはみ出す。inline-blockなら境目で折り返せる
-    区切りは::afterにして、折り返したとき次の行の先頭ではなく前の行の末尾に残す
-  */
   .article-body .photo-exif span {
-    display: inline-block;
-    white-space: nowrap;
-  }
-
-  .article-body .photo-exif span:not(:last-child)::after {
-    content: '·';
-    margin-inline: 0.5em;
+    display: block;
   }
 
   .article-body .caption-left figcaption,

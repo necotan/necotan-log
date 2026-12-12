@@ -16,24 +16,28 @@ export type PhotoExif = GearDefaults & {
   iso?: number;
 };
 
-/** 表示する項目を [カメラ, レンズ, 撮影設定] の順で返す。値のない項目は含めない */
+/**
+ * 表示する行を [機材, 撮影設定] の順で返す。値のない行は含めない
+ * 例: "FUJIFILM X-T5 and XF23mmF2 R WR" / "1/1250 sec at F8, ISO 400"
+ * focalは表示しない
+ */
 export function formatPhotoExif(exif: PhotoExif, defaults: GearDefaults = {}): string[] {
   const camera = exif.camera ?? defaults.camera;
   // lensはnullで既定値を打ち消せるよう、undefinedのときだけ既定値を使う
   const lens = exif.lens === undefined ? defaults.lens : exif.lens;
 
-  const settings = [
-    exif.focal !== undefined ? `${exif.focal}mm` : undefined,
-    exif.f !== undefined ? `F${exif.f}` : undefined,
-    exif.ss !== undefined ? `${exif.ss}s` : undefined,
-    exif.iso !== undefined ? `ISO${exif.iso}` : undefined,
-  ].filter((value) => value !== undefined);
+  const gear = [camera ? CAMERAS[camera] : undefined, lens ? LENSES[lens] : undefined]
+    .filter((value) => value !== undefined)
+    .join(' and ');
 
-  return [
-    camera ? CAMERAS[camera] : undefined,
-    lens ? LENSES[lens] : undefined,
-    settings.length > 0 ? settings.join(' ') : undefined,
-  ].filter((value) => value !== undefined);
+  const exposure = [exif.ss !== undefined ? `${exif.ss} sec` : undefined, exif.f !== undefined ? `F${exif.f}` : undefined]
+    .filter((value) => value !== undefined)
+    .join(' at ');
+  const settings = [exposure || undefined, exif.iso !== undefined ? `ISO ${exif.iso}` : undefined]
+    .filter((value) => value !== undefined)
+    .join(', ');
+
+  return [gear, settings].filter((value) => value !== '');
 }
 
 /** 画像URLから、frontmatterのexifのキーに使うファイル名 (拡張子なし) を取り出す */
