@@ -154,8 +154,8 @@ exif:
 ```
 
 - Gear IDs and display names: [src/lib/gear.ts](src/lib/gear.ts). Add a line there when you get new gear. An unknown ID fails the build.
-- Fields: `focal` (mm), `f`, `ss` (`1/250` or seconds such as `2`), `iso`. All are optional; missing ones are not shown. `focal` is kept as a record and is not shown.
-- Output: `<div class="photo-exif">` with two lines, e.g. `FUJIFILM X-T5 and XF23mmF2 R WR` and `1/1250 sec at F8, ISO 400`.
+- Fields: `focal` (mm), `f`, `ss` (`1/250` or seconds such as `2`), `iso`. All are optional; missing ones are not shown. `focal` is shown only for lenses with `zoom: true` in `gear.ts`, because a prime lens name already has it.
+- Output: `<div class="photo-exif">` with two lines, e.g. `FUJIFILM X-T5 and XF18-55mmF2.8-4 R LM OIS` and `25mm, 1/1250 sec at F8, ISO 400`.
   - Single photo: inside `<figcaption>`, below the caption.
   - Vertical pair or several photos: directly under each photo (`<div class="image-item">`), so it is clear which photo it belongs to.
 - It follows the caption alignment (`captionAlign` and `{left}` etc.).

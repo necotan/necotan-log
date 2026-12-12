@@ -154,8 +154,8 @@ exif:
 ```
 
 - 機材のIDと表示名：[src/lib/gear.ts](src/lib/gear.ts)。機材を買い足したらここに1行足す。登録されていないIDはビルドエラーになる。
-- 項目：`focal`(mm)、`f`、`ss`(`1/250` または `2` のような秒数)、`iso`。すべて任意で、書いていない項目は表示しない。`focal` は記録用で表示しない。
-- 出力：`FUJIFILM X-T5 and XF23mmF2 R WR` と `1/1250 sec at F8, ISO 400` の2行からなる `<div class="photo-exif">`。
+- 項目：`focal`(mm)、`f`、`ss`(`1/250` または `2` のような秒数)、`iso`。すべて任意で、書いていない項目は表示しない。`focal` は `gear.ts` で `zoom: true` のレンズのときだけ表示する(単焦点はレンズ名に焦点距離が入っているため)。
+- 出力：`FUJIFILM X-T5 and XF18-55mmF2.8-4 R LM OIS` と `25mm, 1/1250 sec at F8, ISO 400` の2行からなる `<div class="photo-exif">`。
   - 1枚の写真：`<figcaption>` の中、キャプションの下。
   - 縦写真のペアや複数枚：どの写真の情報か分かるよう、各写真の直下(`<div class="image-item">`)。
 - キャプションの揃え方(`captionAlign` や `{left}` など)に従う。
