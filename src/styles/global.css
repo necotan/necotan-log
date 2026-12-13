@@ -123,6 +123,9 @@ html {
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 1px;
+  /* 背景はpaddingまで描かれるため、paddingで下線を文字から離す */
+  /* line-clampの要素ではtext-smとtext-baseの行の余白が2pxしかなく、それを超えると最終行の下線が切れる */
+  padding-bottom: 1px;
   transition: --underline-opacity 0.3s ease;
 }
 
