@@ -19,7 +19,7 @@
 **necotan log.**: a personal blog about photography and cameras, my car (Toyota 86, ZN6), and monthly logs, served at `necotan-log.com`.
 Article format, embeds, link cards, and the Node.js version policy are in `README.md`.
 
-- Astro 7 (static output) with Content Collections and MDX, Tailwind CSS v4, `@lucide/astro`, Pagefind.
+- Astro 7 (static output) with Content Collections, Tailwind CSS v4, `@lucide/astro`, Pagefind.
 - Hosting: Cloudflare Workers static assets (`wrangler.jsonc`). Photos: Cloudflare R2 at `images.necotan-log.com`.
 
 ## Commands
@@ -51,6 +51,7 @@ Article format, embeds, link cards, and the Node.js version policy are in `READM
 ## Architecture
 
 - Islands Architecture: zero JS by default; hydrate only the parts that need it with `client:*`. Current interactivity uses `<script>` in `.astro` files, and no React integration is installed. Add React (function components with Hooks) or shadcn/ui only when a complex dynamic UI cannot be done otherwise.
+- Articles are `.md`. Add article features (images, embeds, link cards, checks) as rehype plugins in `src/lib/`, not as components. The MDX integration stays installed for future use, and `.mdx` inherits `markdown.processor`, so the same rehype plugins apply. Write `.mdx` only for what Markdown cannot do: an interactive island in one article, or data imported at build time.
 - MUST NOT commit photos to the repository. Serve them from R2 and optimize them through `astro:assets`; the R2 domain is registered in `image.domains` in `astro.config.mjs`. `src/assets/` holds only favicons and PWA icons.
 - NEVER hard-code Cloudflare API tokens or secrets. Use environment variables.
 

@@ -23,7 +23,7 @@
 ## 技術スタック
 
 - **Framework**: [Astro](https://astro.build/) (静的サイト) / [TypeScript](https://www.typescriptlang.org/)
-- **Content**: Markdown / [MDX](https://mdxjs.com/) (Content Collections、zod スキーマで検証)
+- **Content**: Markdown (Content Collections、zod スキーマで検証)
 - **Markdown Processing**: [Shiki](https://shiki.style/) / 自前の rehype プラグイン (YouTube 埋め込み、リンクカード、画像グリッド)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (v4)
 - **Fonts**: [Inter](https://fontsource.org/fonts/inter) / [Noto Sans JP](https://fontsource.org/fonts/noto-sans-jp) (Fontsource)

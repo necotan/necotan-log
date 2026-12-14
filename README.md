@@ -23,7 +23,7 @@
 ## Tech Stack
 
 - **Framework**: [Astro](https://astro.build/) (static site) / [TypeScript](https://www.typescriptlang.org/)
-- **Content**: Markdown / [MDX](https://mdxjs.com/) (Content Collections with zod schema)
+- **Content**: Markdown (Content Collections with zod schema)
 - **Markdown Processing**: [Shiki](https://shiki.style/) / custom rehype plugins (YouTube embeds, link cards, image grids)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (v4)
 - **Fonts**: [Inter](https://fontsource.org/fonts/inter) / [Noto Sans JP](https://fontsource.org/fonts/noto-sans-jp) (Fontsource)
