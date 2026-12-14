@@ -24,7 +24,7 @@
 
 - **Framework**: [Astro](https://astro.build/) (static site) / [TypeScript](https://www.typescriptlang.org/)
 - **Content**: Markdown (Content Collections with zod schema)
-- **Markdown Processing**: [Shiki](https://shiki.style/) / custom rehype plugins (YouTube embeds, link cards, image grids)
+- **Markdown Processing**: [Shiki](https://shiki.style/) / custom rehype plugins (YouTube embeds, link cards, vertical photo pairs, captions, photo settings, article checks)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (v4)
 - **Fonts**: [Inter](https://fontsource.org/fonts/inter) / [Noto Sans JP](https://fontsource.org/fonts/noto-sans-jp) (Fontsource)
 - **Icons**: [Lucide](https://lucide.dev/) (@lucide/astro)
@@ -48,12 +48,17 @@
 │   ├── content.config.ts # Article frontmatter schema (zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
 │   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts, etc.
-│   ├── pages/            # Routes ([...page] (top and pagination), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404, etc.)
+│   ├── pages/            # Routes ([...page] (top and pagination), blog/[...slug], category/[category], tag/[tag], tags, archive, search, about, privacy, rss.xml, robots.txt, site.webmanifest, 404)
 │   └── styles/           # global.css
 ├── public/
-│   └── _headers          # Security headers
+│   ├── _headers          # Security headers
+│   ├── favicon.ico
+│   ├── og-default.png    # Default OGP image for pages without heroImage
+│   └── necotan-log.png   # Logo shown in this README
 ├── .cache/
 │   └── link-cards.json   # OGP cache for link cards
+├── .github/
+│   └── dependabot.yml    # Dependabot settings for npm dependency updates
 ├── .node-version         # Node.js version used for builds
 ├── astro.config.mjs
 ├── wrangler.jsonc        # Cloudflare Workers deploy settings
@@ -101,7 +106,7 @@ To publish a draft, move the file to `src/content/blog/<year>/` and commit it.
 
 - `description` must be English (ASCII only). The schema in `content.config.ts` rejects anything else, and `npm run typecheck` and `npm run build` fail.
 - Leave the `alt` of a photo empty (`![](url)`), or write a description when the article does not make sense without the photo. A camera file name such as `DSCF9935` is read aloud by screen readers as it is, so [src/lib/rehypeArticleCheck.ts](src/lib/rehypeArticleCheck.ts) fails the build.
-- Start headings at `##` and do not skip levels (`##` -> `####`). The same plugin fails the build.
+- Start headings at `##` and do not skip levels. The article title is `h1`, so the same plugin fails the build when a level is skipped (`##` -> `####`, or a body that starts with `###`). A `#` heading in the body is not caught, so avoid it yourself.
 
 ### Pairing Vertical Photos (image-grid)
 

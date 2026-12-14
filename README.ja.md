@@ -24,7 +24,7 @@
 
 - **Framework**: [Astro](https://astro.build/) (静的サイト) / [TypeScript](https://www.typescriptlang.org/)
 - **Content**: Markdown (Content Collections、zod スキーマで検証)
-- **Markdown Processing**: [Shiki](https://shiki.style/) / 自前の rehype プラグイン (YouTube 埋め込み、リンクカード、画像グリッド)
+- **Markdown Processing**: [Shiki](https://shiki.style/) / 自前の rehype プラグイン (YouTube 埋め込み、リンクカード、縦写真のペア表示、キャプション、撮影情報、記事の検査)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) (v4)
 - **Fonts**: [Inter](https://fontsource.org/fonts/inter) / [Noto Sans JP](https://fontsource.org/fonts/noto-sans-jp) (Fontsource)
 - **Icons**: [Lucide](https://lucide.dev/) (@lucide/astro)
@@ -48,12 +48,17 @@
 │   ├── content.config.ts # 記事のフロントマタースキーマ(zod)
 │   ├── layouts/          # BaseLayout, ArticleLayout
 │   ├── lib/              # categories.ts, navigation.ts, rehypeEmbed.ts, rehypeArticleImages.ts, linkCard.ts など
-│   ├── pages/            # ルーティング([...page](トップ・ページネーション), about, search, category/[category], tag/[tag], blog/[...slug], rss.xml, robots.txt, 404 など)
+│   ├── pages/            # ルーティング([...page](トップ・ページネーション), blog/[...slug], category/[category], tag/[tag], tags, archive, search, about, privacy, rss.xml, robots.txt, site.webmanifest, 404)
 │   └── styles/           # global.css
 ├── public/
-│   └── _headers          # セキュリティヘッダ
+│   ├── _headers          # セキュリティヘッダ
+│   ├── favicon.ico
+│   ├── og-default.png    # heroImageのないページで使う既定のOGP画像
+│   └── necotan-log.png   # このREADMEに表示するロゴ
 ├── .cache/
 │   └── link-cards.json   # リンクカードのOGPキャッシュ
+├── .github/
+│   └── dependabot.yml    # npm依存パッケージの更新を出すDependabotの設定
 ├── .node-version         # ビルドに使うNode.jsのバージョン
 ├── astro.config.mjs
 ├── wrangler.jsonc        # Cloudflare Workersのデプロイ設定
@@ -101,7 +106,7 @@ draft: false # trueにすると記事ページ自体を生成せず、一覧・R
 
 - `description` は英語(ASCIIのみ)で書く。`content.config.ts` のスキーマがそれ以外を拒否し、`npm run typecheck` と `npm run build` が失敗する
 - 写真の `alt` は空にする(`![](url)`)。写真がないと内容が伝わらない場合だけ説明を書く。`DSCF9935` のようなカメラのファイル名はスクリーンリーダーがそのまま読み上げるため、[src/lib/rehypeArticleCheck.ts](src/lib/rehypeArticleCheck.ts) がビルドを失敗させる
-- 見出しは `##` から始め、レベルを飛ばさない(`##` -> `####`)。同じプラグインがビルドを失敗させる
+- 見出しは `##` から始め、レベルを飛ばさない。記事タイトルが `h1` のため、レベルが飛ぶと(`##` -> `####` や、本文が `###` から始まる場合)同じプラグインがビルドを失敗させる。本文の `#` は検出しないので、書かないよう注意する
 
 ### 縦写真のペア表示(image-grid)
 
