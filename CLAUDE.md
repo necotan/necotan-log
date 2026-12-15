@@ -96,6 +96,7 @@ Read `docs/design.md` before changing UI, colors, navigation, or article layout.
 - Line 1: `<prefix>: <summary in English>`.
 - The body is optional. For a small change that line 1 fully describes, write line 1 only. Otherwise add a blank line and 1 to about 4 Japanese bullets; do not pad to reach 4.
 - Bullets name the concrete files, components, classes, CSS properties, or storage targets changed and how.
+- End each bullet with a noun for the change, such as 追加, 変更, 更新, 削除, 移動 (e.g. `〜を追加`, `〜に変更`, `〜の場所を更新`). Do not end with a verb form (`〜した`, `〜する`, `〜を描く`) or a bare verb stem (`〜で振り分け`, `〜を切り替え`).
 - Only when the user explicitly asks for causes or background, write prose with the root cause and the fix approach.
 
 ```
