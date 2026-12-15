@@ -6,7 +6,7 @@
 - Commit messages: first line in English, all following lines in Japanese.
 - Write code comments in Japanese.
 - Use English for variable names, function names, file names, and translation keys.
-- Articles: write `title` and the body in Japanese and `description` in English. Series titles stay in English (e.g. `Monthly log｜2026.09`). The schema rejects a non-ASCII `description`.
+- Articles: write `title` and the body in Japanese and `description` in English. Monthly logs are titled `月報｜YYYY.MM` (e.g. `月報｜2026.09`). The schema rejects a non-ASCII `description`.
 - In docs, code comments, and commit messages, use ASCII instead of these symbols. This does not apply to UI text or articles.
   - Arrows: `->` `<-` `=>` `<=>` (not `→` `←` `⇒` `⇔`)
   - Dashes and ellipsis: `-` (not `—` `–`), `...` (not `…`)
