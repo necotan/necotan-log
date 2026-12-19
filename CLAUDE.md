@@ -24,27 +24,26 @@ Article format, embeds, link cards, and the Node.js version policy are in `READM
 
 ## Commands
 
-- `npm run dev` / `npm run preview`
-- `npm run build`: `astro build`, then the Pagefind index into `dist/`
 - `npm run lint`: ESLint (warnings fail too)
 - `npm run typecheck`: `astro check`
+- `npm run build`: `astro build`, then the Pagefind index into `dist/`
 - There is no test suite.
+
+The Stop hook in `.claude/settings.json` runs lint and type check when Claude finishes, and the git `pre-commit` hook runs them again. Neither runs the build.
 
 ## After every change
 
-- Run `npm run lint`, `npm run typecheck`, and `npm run build`. The git `pre-commit` hook runs the first two; only the build runs the article checks in `src/lib/rehypeArticleCheck.ts`.
+- Run `npm run build`. Only the build runs the article checks in `src/lib/rehypeArticleCheck.ts` (skipped heading levels, `alt` written as a camera file name).
 - For UI changes, check both PC and smartphone layouts, especially the header nav and `MobileMenu`.
-- After changing dependencies, run `npx npm@10.9.2 ci --dry-run`. Cloudflare Workers Builds installs with npm 10.9.2 and can reject a lockfile written by npm 11. The `pre-commit` hook runs it when `package-lock.json` is staged.
+- After changing dependencies, run `npx npm@10.9.2 ci --dry-run`. Cloudflare Workers Builds installs with npm 10.9.2 and can reject a lockfile written by npm 11. The `pre-commit` hook also runs it, but only when the user commits.
 
-## Layout
+## Repository notes
 
 - `src/content.config.ts`: collection schema. Astro 6+ reads only this path, not `src/content/config.ts`.
 - `src/content/blog/<year>/<date>.md`: articles. The path is the URL slug, so moving or renaming a published article breaks its URL.
-- `src/content/blog/drafts/`: local-only drafts (git-ignored), shown only in `npm run dev`. Fetch articles with `getPosts()` in `src/lib/posts.ts` so drafts stay out of the build.
-- `src/components/`: keep `Header`, `MobileMenu`, `Footer`, `ArticleCard`, and `TableOfContents` as separate components. Every article card (top, category, tag, related posts) uses the shared `ArticleCard`.
-- `src/layouts/`: `BaseLayout`, `ArticleLayout`. `src/lib/`: shared logic and rehype plugins. `src/styles/global.css`: color tokens and `@layer components`. `src/pages/`: file-based routing.
+- `src/content/blog/drafts/`: local-only drafts (git-ignored), shown only in `npm run dev`.
+- Keep `Header`, `MobileMenu`, `Footer`, `ArticleCard`, and `TableOfContents` as separate components. Every article card (top, category, tag, related posts) uses the shared `ArticleCard`.
 - `.githooks/`: `pre-commit` (lint, type check, no photos, lockfile check) and `commit-msg` (line 1 format). Enable once per clone: `git config core.hooksPath .githooks`.
-- `.claude/`: Claude Code settings (denied git commands) and the Stop hook that runs lint and type check. `settings.local.json` is personal and git-ignored.
 - `docs/design.md`: design decisions (tracked). The rest of `docs/` is local-only notes (git-ignored), some outdated; use them only as a reference when stuck.
 - File names: components in PascalCase, everything else in camelCase.
 
@@ -52,8 +51,8 @@ Article format, embeds, link cards, and the Node.js version policy are in `READM
 
 - Islands Architecture: zero JS by default; hydrate only the parts that need it with `client:*`. Current interactivity uses `<script>` in `.astro` files, and no React integration is installed. Add React (function components with Hooks) or shadcn/ui only when a complex dynamic UI cannot be done otherwise.
 - Articles are `.md`. Add article features (images, embeds, link cards, checks) as rehype plugins in `src/lib/`, not as components. The MDX integration stays installed for future use, and `.mdx` inherits `markdown.processor`, so the same rehype plugins apply. Write `.mdx` only for what Markdown cannot do: an interactive island in one article, or data imported at build time.
-- MUST NOT commit photos to the repository. Serve them from R2 and optimize them through `astro:assets`; the R2 domain is registered in `image.domains` in `astro.config.mjs`. `src/assets/` holds only favicons and PWA icons.
-- NEVER hard-code Cloudflare API tokens or secrets. Use environment variables.
+- Photos live in R2, not in the repository. Optimize them through `astro:assets`; the R2 domain is registered in `image.domains` in `astro.config.mjs`. The repository holds only favicons and PWA icons (`src/assets/`) and site images in `public/` such as the default OGP image. The `pre-commit` hook rejects image files anywhere else.
+- Read Cloudflare API tokens and other secrets from environment variables, not from code, because anything committed stays in the git history.
 
 ## Design
 
@@ -75,7 +74,7 @@ Read `docs/design.md` before changing UI, colors, navigation, or article layout.
 
 ## Git workflow
 
-- MUST NOT run `git commit`, `push`, `checkout -b`, PR creation, `merge`, or `pull`. The user runs them.
+- The user creates branches, commits, pushes, opens PRs, merges, and pulls; `.claude/settings.json` denies these commands. Claude proposes branch names and commit messages instead.
 - At the start of work, propose a branch name (`feature/xxx` or `fix/xxx`). Say no branch is needed only when the change touches nothing that ships: docs, README, CLAUDE.md, or code comments. Articles in `src/content/blog/` are the exception: they may go directly to main or ride along in the current branch, so do not ask the user to split them out. Changes to UI text, CSS, config, or dependencies need a branch.
 - After code changes, run `git status` and `git diff` (plus `git diff --staged` if anything is staged), then propose a commit message based on the actual diff.
 
