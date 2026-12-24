@@ -126,17 +126,19 @@
     );
   }
 
-  // iOS 26 Safariはツールバー縮小時にfixed要素をURLピルより下へ切り詰め、画像が下にずれて見えるため、欠けた高さ(画面の高さ - innerHeight)を下余白に足す
+  // iOS 26 Safariはツールバー縮小時にfixed要素をURLピルより下へ切り詰め、画像が下にずれて見えるため、欠けた高さ(画面の高さ - ビューアの高さ)を下余白に足す
   function updateTopInset(): void {
     if (!viewer || !svhProbe) return;
-    // iOS 26の縮小時のinnerHeightはlvh(ステータスバー分を除いた高さ)に届かないため、svhより大きいかで判定する。PCはsvhと等しい
-    const isToolbarCollapsed = window.innerHeight > svhProbe.offsetHeight + 1;
+    // iOSのinnerHeightはピンチズームの倍率で変わり、ズームアウトの反動中に縮小中と誤判定するため、倍率の影響を受けないビューア自身の高さを使う
+    const { clientWidth: viewerWidth, clientHeight: viewerHeight } = viewer;
+    // iOS 26の縮小時の高さはlvh(ステータスバー分を除いた高さ)に届かないため、svhより大きいかで判定する。PCはsvhと等しい
+    const isToolbarCollapsed = viewerHeight > svhProbe.offsetHeight + 1;
     // iOSのscreen.width/heightは横向きでも縦向きの値を返す
     const screenHeight =
-      window.innerWidth > window.innerHeight
+      viewerWidth > viewerHeight
         ? Math.min(screen.width, screen.height)
         : Math.max(screen.width, screen.height);
-    const inset = isToolbarCollapsed ? Math.max(0, screenHeight - window.innerHeight) : 0;
+    const inset = isToolbarCollapsed ? Math.max(0, screenHeight - viewerHeight) : 0;
     viewer.style.setProperty('--viewer-top-inset', `${inset}px`);
   }
 
@@ -226,5 +228,11 @@
     if (viewer?.classList.contains('hidden')) return;
     updateTopInset();
     scrollToIndex(currentIndex, 'instant');
+  });
+
+  // ピンチズームの倍率が戻ってもwindowのresizeは発生せず、ズーム中に計算した余白が残るため、倍率の変化でも計算し直す
+  window.visualViewport?.addEventListener('resize', () => {
+    if (viewer?.classList.contains('hidden')) return;
+    updateTopInset();
   });
 </script>
