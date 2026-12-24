@@ -23,7 +23,8 @@ const iconButtonClass = 'header-icon-button -my-1.5 rounded-lg p-3.5 text-fg md:
             class:list={['nav-link text-sm text-fg', isNavActive(pathname, item) ? 'nav-link-active font-semibold' : '']}
             aria-current={isNavActive(pathname, item) ? 'page' : undefined}
           >
-            {item.label}
+            {/* navの直下はflexの子としてブロック化され、下線が行の下端まで下がるため、spanで包む */}
+            <span class="nav-link-label">{item.label}</span>
           </a>
         ))
       }
@@ -70,12 +71,12 @@ const iconButtonClass = 'header-icon-button -my-1.5 rounded-lg p-3.5 text-fg md:
 <style>
   @reference "../styles/global.css";
 
-  .nav-link {
+  .nav-link-label {
     @apply animated-underline;
   }
 
-  .nav-link:hover,
-  .nav-link-active {
+  .nav-link:hover .nav-link-label,
+  .nav-link-active .nav-link-label {
     --underline-opacity: 1;
   }
 
@@ -96,7 +97,7 @@ const iconButtonClass = 'header-icon-button -my-1.5 rounded-lg p-3.5 text-fg md:
   }
 
   /* bfcache復元直後のhover下線とアイコンの浮きを抑止する(付け外しは下のscriptを参照) */
-  :global(html.nav-hover-suppressed) .nav-link:not(.nav-link-active) {
+  :global(html.nav-hover-suppressed) .nav-link:not(.nav-link-active) .nav-link-label {
     --underline-opacity: 0;
     transition: none;
   }
