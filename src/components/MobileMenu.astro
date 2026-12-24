@@ -65,6 +65,7 @@ const year = new Date().getFullYear();
       snsLinks.map((sns) => (
         <a
           href={sns.href}
+          data-closes-menu
           class="text-fg-muted hover:text-fg"
           target={sns.href.startsWith('http') ? '_blank' : undefined}
           rel={sns.href.startsWith('http') ? 'noopener noreferrer' : undefined}
@@ -128,8 +129,9 @@ const year = new Date().getFullYear();
   openButton?.addEventListener('click', openMenu);
   closeButton?.addEventListener('click', closeMenu);
 
+  // サイト内のページへのリンクで閉じると、次のページが表示されるまで元のページが見えてしまうため、今のページに留まるリンク(別タブとRSS)だけで閉じる
   menu?.addEventListener('click', (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
+    if (event.target instanceof Element && event.target.closest('[data-closes-menu]')) {
       closeMenu();
     }
   });
@@ -141,5 +143,12 @@ const year = new Date().getFullYear();
   });
 
   // bfcache復元時にメニューが開いた状態のまま(body固定=スクロール不可)残るのを防ぐ
-  window.addEventListener('pageshow', resetMenu);
+  window.addEventListener('pageshow', () => {
+    if (!menu) return;
+    // 戻った直後にメニューがフェードアウトして見えないよう、transitionを止めた状態でスタイルを確定させてから戻す
+    menu.style.transition = 'none';
+    resetMenu();
+    void menu.offsetHeight;
+    menu.style.transition = '';
+  });
 </script>
