@@ -1,0 +1,13 @@
+---
+const year = new Date().getFullYear();
+---
+
+&copy; <span data-current-year>{year}</span> necotan. All rights reserved.
+
+<script>
+  // 静的出力の年はビルド時点で固定されるため、年が明けてから再ビルドするまでの間も今年を表示する
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll('[data-current-year]').forEach((element) => {
+    element.textContent = year;
+  });
+</script>
