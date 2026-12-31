@@ -1,9 +1,9 @@
 ---
 import { Moon, Sun, X } from '@lucide/astro';
 import { navItems, snsLinks, privacyHref, isNavActive } from '../lib/navigation';
+import Copyright from './Copyright.astro';
 
 const pathname = Astro.url.pathname;
-const year = new Date().getFullYear();
 ---
 
 {/* iOS 26 Safariは画面端にfixed要素があるとその色を表示切替時にしか読まず、テーマのフェードにバーが追従しないため、fixedにせずbodyの背景色を読ませる */}
@@ -85,7 +85,7 @@ const year = new Date().getFullYear();
   </a>
 
   <p class="mt-5 pb-10 text-center text-xs text-fg-muted">
-    &copy; {year} necotan. All rights reserved.
+    <Copyright />
   </p>
 </div>
 
